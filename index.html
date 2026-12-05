@@ -13,14 +13,20 @@
 body{margin:0;background:var(--bg);color:#fff;font-family:'Press Start 2P',ui-monospace,monospace;font-size:10px;line-height:1.7;
 background-image:linear-gradient(#10186a 2px,transparent 2px),linear-gradient(90deg,#10186a 2px,transparent 2px);background-size:32px 32px}
 .app{max-width:560px;margin:0 auto;padding:12px}
-.box{background:var(--panel);border:4px solid var(--cyan);box-shadow:0 0 0 4px #000,6px 6px 0 4px #000;padding:10px;margin-bottom:22px;position:relative}
+.box{background:var(--panel);border:4px solid var(--cyan);border-radius:10px;box-shadow:0 0 0 4px #000,6px 6px 0 4px #000;padding:10px;margin-bottom:22px;position:relative}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.tag{position:absolute;top:-14px;left:10px;background:var(--orange);color:#000;padding:2px 8px;font-size:8px;border:3px solid #000;z-index:5}
-#map{height:340px;border:4px solid #000;background:#0a1a6e}
+.tag{position:absolute;top:-14px;left:10px;background:var(--orange);color:#000;padding:2px 8px;font-size:8px;border:3px solid #000;border-radius:6px;z-index:5}
+#map{height:340px;border:4px solid #000;border-radius:8px;background:#0a1a6e;overflow:hidden}
 .maplibregl-canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 .maplibregl-ctrl-attrib{font-size:7px!important}
 .pix{filter:drop-shadow(2px 2px 0 #000)}
-.mapwrap{position:relative}
+.mapwrap{position:relative;border-radius:8px}
+.sound-toggle{position:absolute;left:10px;bottom:10px;z-index:5;display:flex;align-items:center;gap:7px;padding:7px 10px;background:#d7e4dc;color:#111;font:inherit;font-size:8px;border:3px solid #000;border-radius:7px;box-shadow:0 4px 0 #000;cursor:pointer}
+.sound-toggle svg{width:18px;height:18px;flex:none;shape-rendering:crispEdges}
+.sound-toggle[aria-pressed="true"]{background:var(--green)}
+.sound-toggle:active{transform:translateY(4px);box-shadow:none}
+.sound-note{margin:8px 0 0;padding:6px 8px;background:#10266f;border:2px solid #000;border-radius:6px;color:#d9f9ff;text-align:center;font-size:7px}
+.sound-note.error{background:#5b1822;color:#fff}
 .hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:max-content;height:30px;z-index:4;pointer-events:none;
 display:flex;align-items:center;justify-content:center;gap:2px;padding:0 10px;font-size:8px;letter-spacing:1px;text-shadow:1px 1px 0 #000;
 --c:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
@@ -30,22 +36,22 @@ display:flex;align-items:center;justify-content:center;gap:2px;padding:0 10px;fo
 .hud span{flex:none;display:flex;justify-content:center;position:relative}
 .hud span img{width:50px;height:18px;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(0,0,0,.5))}
 .hud .ic{flex:none;width:44px;height:44px;margin:0 2px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAABCElEQVR42rXVPQ6CMBQH8H/LCgFGT+ICk7uJJ/ACTB7EyQt4EgdcWLwGiwkSWBucavrxXmuMNGlCmvbX99rSCkRKWlQL1T6/7iI0TnyL9V0DANhsL19NIkKoxrhiTuLigkJjIDeBiYsYSqUe6qdxEUOnoSXhrKyDuAylx6EAMA0tmw0ASCq1GMrhpiHdo+WiSZJ7NRZ5WlSLtRTp9WR1SJIcSo1epC5OjZXc8TJRDqcm0JYMraEeSAGxIkNn9RdUW1bE8/H8+abSd9uVGnF7PL2xACDdf7zvGmRlHVxbE93vDt4eWT+Iex5NnKoUahrs5pm4W7hIydttlUto1Wtz1Yt+1afpX4/pGwsKxptNnrMKAAAAAElFTkSuQmCC) center/44px 44px no-repeat;image-rendering:pixelated;position:relative;top:1px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
-.dias{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:var(--purple);border:3px solid #fff;box-shadow:0 3px 0 #000;padding:3px 8px;font-size:7px;white-space:nowrap}
+.dias{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:var(--purple);border:3px solid #fff;border-radius:6px;box-shadow:0 3px 0 #000;padding:3px 8px;font-size:7px;white-space:nowrap}
 .astro{width:48px;height:60px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAeCAYAAABqpJ3BAAAB60lEQVR42tWYMUvDQBTHXy5ZQ8nQRZeuFswXkEzdHAodROgncHBzss5tpm4OfoIugqO4ORRXhwi6utilQimdA05Xksu9y7vkHdQHXcrl/3v/3CPv3nmAxNFksQaLWM3GXZv1XPoBJt6L+3MbAEwWa6oJTn3BIg4Avbg/p7xVbn2PQ7wY39nnDbYTmH52dZ3q1scP97d1+h4leRsAZsKU/G6z1L6MMEpqTXiU5G0BKqRJ8lQTXtPkqSZk/TbRppgQ2ENUwG6zREuMqu37ncqPyhCuAWq8Zeeldb7fgTzfVtapDN2zWgPcAFMUtTGGjlO7A5wAignshVBCuAbYmHBigDv5s/h5/zXR7ar6f55v4fX9t/IsaoAbgDXAMEqMpVnUHg5G6KdauAZQTeh+FG3hGkA1oQZVOyAAtA2tbfIqw+asRTbAATB1Y9kE4RLt+KncIYwVuAaYOn2pfO6O4fHpBS6+TrXHlTBKUh2DdJTYA04+2M5DlZj+aJNvXUIlwJSnFxTLUn6Cm554A9cAkwkAgOFgtN9tqaNWgEk7cA1wHQIOIMIoAawfmEZaAIBgNRt3wXLYllDycG+Y+tTdk8yivnGkNA3dOgOUcrEZ6tvefBzEtUobfaFe38lBnDt5V/qCC1KXvCt9779f7v4By40TU4MVnEwAAAAASUVORK5CYII=) 0 0/96px 60px no-repeat;image-rendering:pixelated;animation:walk .5s steps(1) infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
 @keyframes walk{0%{background-position:0 0}50%{background-position:-48px 0}}
-.banner{background:var(--peach);color:#000;border:3px solid #000;padding:6px 8px;margin-top:8px;font-size:8px;text-align:center}
-.stat{display:flex;justify-content:space-between;gap:8px;background:#031;color:#9dff9d;border:3px solid #000;padding:6px 8px;margin-top:8px;font-size:9px}
+.banner{background:var(--peach);color:#000;border:3px solid #000;border-radius:6px;padding:6px 8px;margin-top:8px;font-size:8px;text-align:center}
+.stat{display:flex;justify-content:space-between;gap:8px;background:#031;color:#9dff9d;border:3px solid #000;border-radius:6px;padding:6px 8px;margin-top:8px;font-size:9px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.btn{font:inherit;font-size:9px;color:#000;background:var(--green);border:3px solid #000;box-shadow:0 4px 0 #000;padding:10px 4px;cursor:pointer;text-align:center}
+.btn{font:inherit;font-size:9px;color:#000;background:var(--green);border:3px solid #000;border-radius:7px;box-shadow:0 4px 0 #000;padding:10px 4px;cursor:pointer;text-align:center}
 .btn.c{background:var(--cyan)}
 .btn:active{transform:translateY(4px);box-shadow:none}
-#steps{list-style:none;margin:8px 0 0;padding:0;max-height:210px;overflow-y:auto;border:3px solid #000;background:var(--panel2)}
+#steps{list-style:none;margin:8px 0 0;padding:0;max-height:210px;overflow-y:auto;border:3px solid #000;border-radius:7px;background:var(--panel2)}
 #steps li{padding:6px 8px;border-bottom:2px solid #000;font-size:8px;text-transform:uppercase}
 #steps li b{color:var(--orange);font-weight:400}
 .tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1}
 .tabs button.on{background:var(--orange);outline:3px solid #fff}
-.ev{background:var(--panel2);border:3px solid #000;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
-.ev .h{background:var(--purple);border:3px solid #fff;padding:6px;text-align:center;grid-row:span 2;align-self:start}
+.ev{background:var(--panel2);border:3px solid #000;border-radius:7px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.ev .h{background:var(--purple);border:3px solid #fff;border-radius:5px;padding:6px;text-align:center;grid-row:span 2;align-self:start}
 .ev b{color:var(--cyan);font-weight:400}.ev small{font-size:8px;color:#b8c4ff}
 </style>
 </head>
@@ -57,9 +63,14 @@ display:flex;align-items:center;justify-content:center;gap:2px;padding:0 10px;fo
   <span class="tag">TRACKER</span>
   <div class="mapwrap">
     <div id="map"></div>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Ligar som">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 6h3l4-4v12l-4-4H1z"/><path class="sound-wave" fill="none" stroke="currentColor" stroke-width="2" d="M10 5a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>
+      <span id="sound-label">SOM OFF</span>
+    </button>
     <div class="hud"><i></i><span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAJCAYAAADHP4f4AAAAmklEQVR42r1TuRGAMAyTuRTQwTgsAFswHC0TkAVYgS2ggw4qg2Oc4ylwF0mWY11CaV5t+Fjr7Omuf509UZpX2zL1AZEVNQBA48wtU39oWGf1MOY0oJskLos10jQ2PNGrPY3K2ijm4+7MrPXflgOAbgxBPncj0JRXY+Z5qNRbuiCuty8tFq/2OeJqhzMWeXuJa05XU9amD/3xT3bIxFaMIo742QAAAABJRU5ErkJggg==" alt="DEMO"></span><div class="ic" role="img" aria-label="Capacete Demo Week"></div><span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAJCAYAAADHP4f4AAAAlklEQVR42mPkEHD7zwAFPz7sYkTmkwswzOEQcPv//////zBBZD42QEicQ8ANjmF8FkKu4hR0J0kcBr6/3wlXw4QsQY2gQrfgx4ddjCy4JJHFsLkenziyBXCfrL4BUYCN5hR0h2MYICS+6PhOlJCBB9ei4zsZ4iwRCigByOagRHycpTuGApjl6AbgE0e3KM7SnYGRHvkEALQbmBEur0B5AAAAAElFTkSuQmCC" alt="WEEK"></span></div>
     <div class="dias">DIAS 17 E 18</div>
   </div>
+  <p class="sound-note" id="sound-note">Use o botao SOM no mapa para ligar ou desligar a musica.</p>
   <div class="banner" id="banner">IFPE CAMPUS IGARASSU · BR-101 NORTE</div>
   <div class="stat"><span id="dist">DIST: --</span><span id="eta">TEMPO: --</span></div>
   <div class="row">
@@ -76,6 +87,7 @@ display:flex;align-items:center;justify-content:center;gap:2px;padding:0 10px;fo
 </div>
 </div>
 
+<audio id="background-audio" src="ringtone.mp3" loop preload="metadata"></audio>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 /* ====== EDITE AQUI ====== */
@@ -98,6 +110,28 @@ var EVENTOS = {
 /* ======================== */
 
 var $ = function(i){ return document.getElementById(i); };
+var audio = $('background-audio'), soundToggle = $('sound-toggle');
+soundToggle.onclick = function(){
+  if (audio.paused) {
+    audio.play().then(function(){
+      soundToggle.setAttribute('aria-pressed', 'true');
+      soundToggle.setAttribute('aria-label', 'Desligar som');
+      $('sound-label').textContent = 'SOM ON';
+      $('sound-note').textContent = 'Musica ligada. Toque em SOM no mapa para desligar.';
+      $('sound-note').classList.remove('error');
+    }).catch(function(){
+      $('sound-note').textContent = 'Nao foi possivel reproduzir o audio. Verifique o arquivo ringtone.mp3 e tente novamente.';
+      $('sound-note').classList.add('error');
+    });
+  } else {
+    audio.pause();
+    soundToggle.setAttribute('aria-pressed', 'false');
+    soundToggle.setAttribute('aria-label', 'Ligar som');
+    $('sound-label').textContent = 'SOM OFF';
+    $('sound-note').textContent = 'Musica desligada. Toque em SOM no mapa para ligar novamente.';
+    $('sound-note').classList.remove('error');
+  }
+};
 function pix(rows, cmap, s){
   var r = '';
   rows.forEach(function(row, y){ for (var x = 0; x < row.length; x++) if (cmap[row[x]]) r += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + cmap[row[x]] + '"/>'; });
